@@ -163,7 +163,7 @@ export const postReviewComment = inngest.createFunction(
 
 /** Day 11: 👀 🎉 😭 reactions arrive one by one. We write them to the database in batches, not one INSERT each. */
 export const recordReactions = inngest.createFunction(
-  { id: "record-reactions", triggers: [prReacted], batchEvents: { maxSize: 100, timeout: "5s" } },
+  { id: "record-reactions", triggers: [prReacted], batchEvents: { maxSize: 5, timeout: "5s" } },
   async ({ events, step }) => step.run("insert-reactions", () => insertRows("pr_reactions", events.map((e) => e.data))),
 );
 

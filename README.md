@@ -20,7 +20,7 @@ Built for Inngest's **12 Days of [weird] Workflows** build-a-thon. It uses all t
 | 8 | Debounce | the reviewer types a comment one keystroke-event at a time; `post-review-comment` posts once, 5 s after they stop |
 | 9 | Fan-out | each escalation round `step.sendEvent`s one `nudge/requested` per victim |
 | 10 | Priority | `priority.run`: Mom's call jumps the queue, then the manager |
-| 11 | Batching | emoji reactions are written with `batchEvents: { maxSize: 100, timeout: "5s" }`: one INSERT, not one per 👀 |
+| 11 | Batching | emoji reactions are written with `batchEvents: { maxSize: 5, timeout: "5s" }`: one INSERT, not one per 👀 |
 | 12 | Agent evals | `group.experiment("description-tone")` splits humble vs confident PR descriptions; `step.score` checks it fits in a tweet, and a deferred `createScorer` scores whether that tone actually got the PR approved |
 
 All the outside services (the LLM, GitHub, the GIF renderer, Slack, the database) are fakes in `src/fakes.ts`. They fail on cue by attempt number, so every run shows the same drama. No API keys needed.
