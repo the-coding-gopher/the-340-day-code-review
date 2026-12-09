@@ -23,6 +23,10 @@ Built for Inngest's **12 Days of [weird] Workflows** build-a-thon. It uses all t
 | 11 | Batching | emoji reactions are written with `batchEvents: { maxSize: 5, timeout: "5s" }`: one INSERT, not one per 👀 |
 | 12 | Agent evals | `group.experiment("description-tone")` splits humble vs confident PR descriptions; `step.score` checks it fits in a tweet, and a deferred `createScorer` scores whether that tone actually got the PR approved |
 
+## Watch it live
+
+The demo page subscribes to the PR's own **Inngest Realtime** channel (`src/live.ts`). Every function publishes a line as it works, so you see each retry, the Monday sleep, every fan-out round, the throttled nudges, the debounced comment and the batched write the moment they happen. A full "year" plays out in about two and a half minutes (`DEMO=1`: weeks become seconds and flaky calls retry after 1 s instead of exponential backoff). In real mode the timeouts add up to exactly 340 days: four rounds of 12 weeks plus a final 4 days.
+
 All the outside services (the LLM, GitHub, the GIF renderer, Slack, the database) are fakes in `src/fakes.ts`. They fail on cue by attempt number, so every run shows the same drama. No API keys needed.
 
 ## Run it locally
