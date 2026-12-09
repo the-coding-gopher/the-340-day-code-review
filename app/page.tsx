@@ -19,7 +19,7 @@ const PRIMITIVES = [
   ["8", "Debounce", "the reviewer's comment posts once, after they stop typing"],
   ["9", "Fan-out", "each escalation round fans out one event per victim"],
   ["10", "Priority", "Mom's call jumps the queue"],
-  ["11", "Batching", "emoji reactions land in one database write"],
+  ["11", "Batching", "10 emoji reactions land in 2 database writes (batches of 5), not 10"],
   ["12", "Agent evals", "humble vs confident description, scored on whether it got approved"],
 ];
 
@@ -80,7 +80,7 @@ export default function Page() {
     setLog((l) => [{ t: new Date().toLocaleTimeString(), text: `Dave typed ${words.length} keystroke-events.` }, ...l]);
   };
   const react = () =>
-    send(["👀", "😭", "🎉", "💀", "🙏", "👀", "😭", "🔥", "👀", "🫠"].map((emoji, i) => ({ name: "pr/reacted", data: { prId, emoji, by: `dev${i}` } })), "10 reactions sent. Watch them land in one database write.", "react");
+    send(["👀", "😭", "🎉", "💀", "🙏", "👀", "😭", "🔥", "👀", "🫠"].map((emoji, i) => ({ name: "pr/reacted", data: { prId, emoji, by: `dev${i}` } })), "10 reactions sent. Watch them land in 2 database writes, not 10.", "react");
 
   // Several events can share one run (a batch, a debounce): count each run once.
   const runsOf = (g: Group) => { const seen = new Set<string>(); return g.ids.flatMap((id) => runs[id] ?? []).filter((r) => { const k = r.id ?? Math.random().toString(); if (seen.has(k)) return false; seen.add(k); return true; }); };
