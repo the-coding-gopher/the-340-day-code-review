@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRealtime } from "inngest/react";
 import type { LiveLine } from "@/src/live";
 
-type Run = { status: string; output?: { status?: string; story?: string[]; tone?: string } | string };
+type Run = { id?: string; status: string; output?: { status?: string; story?: string[]; tone?: string } | string };
 type Group = { label: string; ids: string[]; kind: "pr" | "comment" | "react" | "other" };
 type Log = { t: string; text: string };
 
@@ -82,7 +82,8 @@ export default function Page() {
   const react = () =>
     send(["👀", "😭", "🎉", "💀", "🙏", "👀", "😭", "🔥", "👀", "🫠"].map((emoji, i) => ({ name: "pr/reacted", data: { prId, emoji, by: `dev${i}` } })), "10 reactions sent. Watch them land in one database write.", "react");
 
-  const runsOf = (g: Group) => g.ids.flatMap((id) => runs[id] ?? []);
+  // Several events can share one run (a batch, a debounce): count each run once.
+  const runsOf = (g: Group) => { const seen = new Set<string>(); return g.ids.flatMap((id) => runs[id] ?? []).filter((r) => { const k = r.id ?? Math.random().toString(); if (seen.has(k)) return false; seen.add(k); return true; }); };
   const story = (g: Group) => { const o = runsOf(g)[0]?.output; return typeof o === "object" && o ? o : null; };
   const btn: React.CSSProperties = { padding: "12px 16px", borderRadius: 10, border: "1px solid #2b2f3a", background: "#1a1d25", color: "#e8e8ea", fontSize: 15, cursor: "pointer" };
 
